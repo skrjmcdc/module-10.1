@@ -106,6 +106,19 @@ fn main() {
         TimerFuture::new(Duration::new(2, 0)).await;
         println!("{}: done!", SIGNATURE);
     });
+    spawner.spawn(async {
+        println!("{}: howdy2!", SIGNATURE);
+        // Wait for our timer future to complete after two seconds.
+        TimerFuture::new(Duration::new(2, 0)).await;
+        
+        println!("{}: done2!", SIGNATURE);
+    });
+    spawner.spawn(async {
+        println!("{}: howdy3!", SIGNATURE);
+        // Wait for our timer future to complete after two seconds.
+        TimerFuture::new(Duration::new(2, 0)).await;
+        println!("{}: done3!", SIGNATURE);
+    });
 
     println!("{}: hey hey", SIGNATURE);
 
