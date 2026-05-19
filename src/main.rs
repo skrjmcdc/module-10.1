@@ -94,15 +94,17 @@ impl Executor {
     }
 }
 
+const SIGNATURE: &str = "Tinky Winky";
+
 fn main() {
     let (executor, spawner) = new_executor_and_spawner();
 
     // Spawn a task to print before and after waiting on a timer.
     spawner.spawn(async {
-        println!("howdy!");
+        println!("{}: howdy!", SIGNATURE);
         // Wait for our timer future to complete after two seconds.
         TimerFuture::new(Duration::new(2, 0)).await;
-        println!("done!");
+        println!("{}: done!", SIGNATURE);
     });
 
     // Drop the spawner so that our executor knows it is finished and won't
